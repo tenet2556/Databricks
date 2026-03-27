@@ -1,0 +1,24 @@
+resources:
+  jobs:
+    pl_electronics_retailer:
+      name: pl_electronics-retailer
+      tasks:
+        - task_key: Ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/01_bronze_ingestion
+            source: WORKSPACE
+        - task_key: Tranformation
+          depends_on:
+            - task_key: Ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/02_silver_cleaning
+            source: WORKSPACE
+        - task_key: KPI_Modelling
+          depends_on:
+            - task_key: Tranformation
+          notebook_task:
+            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/03_gold_analytics
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
