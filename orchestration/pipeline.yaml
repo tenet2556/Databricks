@@ -5,19 +5,25 @@ resources:
       tasks:
         - task_key: Ingestion
           notebook_task:
-            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/01_bronze_ingestion
+            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/bronze/nb_ingestion
             source: WORKSPACE
-        - task_key: Tranformation
+        - task_key: Transformation
           depends_on:
             - task_key: Ingestion
           notebook_task:
-            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/02_silver_cleaning
+            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/silver/nb_transformation
             source: WORKSPACE
-        - task_key: KPI_Modelling
+        - task_key: Fact_and_dim_creation
           depends_on:
-            - task_key: Tranformation
+            - task_key: Transformation
           notebook_task:
-            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/03_gold_analytics
+            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/gold/nb_fact_and_dim_creation
+            source: WORKSPACE
+        - task_key: KPI_analysis
+          depends_on:
+            - task_key: Fact_and_dim_creation
+          notebook_task:
+            notebook_path: /Workspace/Users/tenet2556@gmail.com/Databricks/gold/nb_KPI_analysis
             source: WORKSPACE
       queue:
         enabled: true
